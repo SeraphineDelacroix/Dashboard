@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXUS_01 — Market Workspace</title>
+<style>
+:root{--bg:#0c0a10;--panel:#121019;--panel2:#171421;--line:#292333;--line2:#383047;--text:#eeeaf5;--muted:#91899f;--purple:#a987d5;--purple2:#c5a8ee;--green:#8ec9aa;--red:#d88d9b;--shadow:0 16px 44px #0008}
+*{box-sizing:border-box}body{margin:0;background:#d1d7d8;color:var(--text);font:13px/1.45 Inter,Segoe UI,Arial,sans-serif;padding:28px 18px;letter-spacing:.01em}button,input,textarea{font:inherit}button{cursor:pointer}.shell{max-width:1440px;margin:0 auto;background:var(--bg);border:1px solid #40394a;border-radius:12px;padding:17px;box-shadow:0 22px 70px #10101435;min-height:calc(100vh - 56px)}
+.topbar{height:40px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 2px 13px;border-bottom:1px solid var(--line);margin-bottom:13px}.brand{font:700 15px Consolas,monospace;letter-spacing:.12em;color:#fff}.brand em{font-style:normal;color:var(--purple2)}.nav{display:flex;gap:24px;color:var(--muted);font-size:11px}.nav span:first-child{color:var(--purple2)}.right-head{display:flex;align-items:center;gap:12px}.status{font:9px Consolas,monospace;color:var(--green);letter-spacing:.1em}.status:before{content:'';display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--green);margin-right:7px}.btn{background:#211a2c;border:1px solid var(--line2);color:var(--purple2);padding:7px 10px;border-radius:5px;font:10px Consolas,monospace}.btn:hover{border-color:var(--purple);background:#2a2037}.btn.primary{background:#352547;border-color:#684d85}.btn:disabled{opacity:.5;cursor:not-allowed}
+.layout{display:grid;grid-template-columns:1.35fr 1fr .92fr;grid-template-rows:auto auto auto;gap:10px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:7px;padding:13px;min-width:0;box-shadow:var(--shadow)}.head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:11px}.title{font:11px Consolas,monospace;color:#f0ebf7;letter-spacing:.07em}.meta{font:9px Consolas,monospace;color:var(--muted)}.chart-panel{grid-column:1/3;min-height:310px}.portfolio-panel{grid-column:3;grid-row:1}.market-panel{grid-column:1;grid-row:2}.calendar-panel{grid-column:2;grid-row:2}.tasks-panel{grid-column:3;grid-row:2}.notes-panel{grid-column:1;grid-row:3}.links-panel{grid-column:2/4;grid-row:3}
+.chart-tools{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.ticker-input{width:90px;background:#0e0c13;border:1px solid var(--line2);border-radius:4px;color:var(--text);padding:6px 8px;text-transform:uppercase;font:11px Consolas,monospace}.range{display:flex;gap:3px}.range button{border:1px solid transparent;background:transparent;color:var(--muted);font:9px Consolas,monospace;padding:5px 7px;border-radius:4px}.range button.active{border-color:var(--line2);color:var(--purple2);background:#211a2a}.quote-line{display:flex;align-items:baseline;gap:10px;margin:4px 0 8px}.quote-price{font:25px Consolas,monospace}.quote-change{font:11px Consolas,monospace}.chart-wrap{height:210px;position:relative;border-top:1px solid #211d29;background:repeating-linear-gradient(to bottom,transparent 0,transparent 51px,#24202a 52px),repeating-linear-gradient(to right,transparent 0,transparent 95px,#1c1922 96px)}#price-chart{width:100%;height:100%;display:block}.chart-empty{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);font-size:11px;text-align:center;padding:20px}.chart-foot{display:flex;justify-content:space-between;margin-top:7px;color:var(--muted);font:9px Consolas,monospace}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}.stat{border-right:1px solid var(--line);padding-right:6px}.stat:last-child{border:0}.stat label{display:block;color:var(--muted);font-size:9px}.stat strong{font:18px Consolas,monospace;display:block;margin-top:3px}.stat small{font-size:9px;color:var(--green)}.allocation{display:grid;grid-template-columns:repeat(18,1fr);gap:3px;margin:12px 0}.allocation i{height:9px;background:#393342;border-radius:1px}.allocation i:nth-child(3n),.allocation i:nth-child(5n){background:#80649f}.asset-legend{display:flex;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:9px}.asset-legend b{color:var(--text);font-weight:500}
+.market-columns{display:grid;grid-template-columns:1fr 1fr;gap:10px}.market-subtitle{font:9px Consolas,monospace;letter-spacing:.08em;margin:4px 0 8px}.positive{color:var(--green)}.negative{color:var(--red)}.market-list{display:grid;gap:5px}.market-row{display:grid;grid-template-columns:56px 1fr auto;gap:6px;align-items:center;padding:7px 8px;background:#0f0d14;border:1px solid #24202b;border-radius:4px;font-size:10px}.market-row .ticker{font:10px Consolas,monospace;color:var(--text);font-weight:700}.market-row .company{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted)}.market-row .change{font:10px Consolas,monospace}.market-empty{padding:12px;border:1px dashed var(--line);color:var(--muted);font-size:10px;border-radius:4px}
+.calendar-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:9px}.month{font:11px Consolas,monospace}.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center}.cal-grid div{padding:6px 1px;font-size:10px;color:var(--muted)}.cal-grid .day{color:var(--text);border-radius:4px;cursor:pointer;border:1px solid transparent}.cal-grid .day:hover{border-color:var(--purple)}.cal-grid .today{background:#3a2b4b;border-color:var(--purple);color:#fff}.cal-grid .selected{outline:1px solid var(--purple2)}.cal-grid .has-event:after{content:'·';display:block;color:var(--purple2);height:0;line-height:0;position:relative;top:4px}.selected-label{font:9px Consolas,monospace;color:var(--muted);margin:9px 0 6px}.event-entry,.task-entry{display:flex;gap:5px;margin-top:8px}.field{min-width:0;width:100%;background:#0e0c13;border:1px solid var(--line2);border-radius:4px;color:var(--text);padding:8px;font-size:10px;outline:none}.field:focus,textarea:focus{border-color:var(--purple)}.event-entry input,.task-entry input{flex:1}.event-list,.task-list{display:grid;gap:5px;margin-top:8px;max-height:115px;overflow:auto}.event,.task{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 7px;background:#0e0c13;border:1px solid #25212c;border-radius:4px;color:var(--muted);font-size:10px}.task{justify-content:flex-start}.task input{accent-color:var(--purple)}.task span{flex:1}.task.done span{text-decoration:line-through;opacity:.5}.icon-btn{border:0;background:none;color:var(--muted);padding:0 3px}.icon-btn:hover{color:var(--red)}.calendar-connect{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:9px;padding-top:8px;border-top:1px solid var(--line)}.calendar-connect small{font-size:9px;color:var(--muted)}
+textarea{width:100%;min-height:116px;resize:vertical;background:#0e0c13;border:1px solid var(--line2);border-radius:4px;color:var(--text);padding:10px;outline:none;font-size:11px}.savehint{font:9px Consolas,monospace;color:var(--muted);margin-top:6px}.links-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.link-card{padding:9px;background:#0e0c13;border:1px solid #292431;border-radius:4px;text-decoration:none;color:var(--text)}.link-card:hover{border-color:var(--purple)}.link-card strong{display:block;font-size:10px;margin-bottom:3px}.link-card span{display:block;color:var(--muted);font-size:9px;line-height:1.35}.link-label{font:9px Consolas,monospace;color:var(--purple2);margin:3px 0 7px}.links-divider{height:1px;background:var(--line);margin:11px 0}.footer{display:flex;justify-content:space-between;gap:12px;margin-top:12px;color:#6f687b;font:9px Consolas,monospace;letter-spacing:.08em}
+
+/* GITHUB CONTRIBUTION TRACKER */
+
+.github-user {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 13px;
+}
+
+.github-user input {
+    flex: 1;
+    min-width: 0;
+}
+
+.github-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 5px;
+    margin: 12px 0 16px;
+}
+
+.github-stats .stat {
+    min-width: 0;
+}
+
+.github-stats .stat strong {
+    font-size: 17px;
+}
+
+.github-graph-wrap {
+    overflow: hidden;
+}
+
+.github-months {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    color: var(--muted);
+    font: 8px Consolas, monospace;
+    margin-bottom: 5px;
+}
+
+.github-graph {
+  display: grid;
+  grid-template-rows: repeat(7, 1fr);
+  grid-auto-flow: column;
+  grid-auto-columns: 6px;
+  gap: 3px;
+  width: max-content;
+  min-width: 390px;
+}
+
+.gh-day {
+    display: block;
+    aspect-ratio: 1;
+    min-width: 0;
+    border-radius: 2px;
+    background: #292431;
+}
+
+.gh-day.l0 { background: #292431; }
+.gh-day.l1 { background: #514064; }
+.gh-day.l2 { background: #765593; }
+.gh-day.l3 { background: #9b72bf; }
+.gh-day.l4 { background: #d0a9f2; }
+
+.github-legend {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 4px;
+    margin-top: 9px;
+    color: var(--muted);
+    font: 8px Consolas, monospace;
+}
+
+.github-legend .gh-day {
+    width: 9px;
+    height: 9px;
+}
+
+.github-updated {
+    margin-top: 12px;
+}
+
+@media(max-width:650px) {
+    .github-graph {
+        gap: 2px;
+    }
+}
+
+@media(max-width:1050px){.layout{grid-template-columns:1fr 1fr}.chart-panel{grid-column:1/3}.portfolio-panel{grid-column:1/3;grid-row:2}.market-panel{grid-column:1;grid-row:3}.calendar-panel{grid-column:2;grid-row:3}.tasks-panel{grid-column:1;grid-row:4}.notes-panel{grid-column:2;grid-row:4}.links-panel{grid-column:1/3;grid-row:5}}
+@media(max-width:650px){body{padding:0;background:var(--bg)}.shell{border:0;border-radius:0;padding:12px;min-height:100vh}.nav{display:none}.layout{display:flex;flex-direction:column}.chart-panel{min-height:270px}.links-grid{grid-template-columns:1fr 1fr}.market-columns{grid-template-columns:1fr}.topbar{margin-bottom:10px}.chart-tools{justify-content:flex-end}.quote-price{font-size:21px}}
+</style>
+</head>
+<body><main class="shell">
+<header class="topbar"><div class="brand">✳ <em>NEXUS</em>_01</div><nav class="nav"><span>MARKET OVERVIEW</span><span>PORTFOLIO</span><span>WORKSPACE</span><span>RESOURCES</span></nav><div class="right-head"><span class="status">SYSTEM ONLINE</span><button class="btn" id="google-connect">CONNECT GOOGLE</button></div></header>
+<section class="layout">
+<article class="panel chart-panel"><div class="head"><div class="title">01 / ASSET PERFORMANCE</div><div class="chart-tools"><input id="ticker" class="ticker-input" value="PETR4" aria-label="Ticker"><button class="btn" id="load-ticker">LOAD ASSET</button><div class="range"><button class="active">1M</button><button>3M</button><button>1Y</button><button>5Y</button></div></div></div><div class="quote-line"><strong class="quote-price" id="quote-price">—</strong><span class="quote-change" id="quote-change">ENTER A TICKER</span><span class="meta" id="quote-name"></span></div><div class="chart-wrap"><svg id="price-chart" viewBox="0 0 900 210" preserveAspectRatio="none" aria-label="Asset price chart"></svg><div class="chart-empty" id="chart-empty">Carregando histórico do ativo…</div></div><div class="chart-foot"><span id="chart-source">SOURCE: BRAPI · HISTORICAL DATA</span><span id="chart-period">SELECTED ASSET / BRL</span></div></article>
+<article class="panel portfolio-panel github-panel">
+    <div class="head">
+        <div class="title">02 / GITHUB ACTIVITY</div>
+        <a id="github-profile" class="meta" href="https://github.com/" target="_blank">OPEN PROFILE ↗</a>
+    </div>
+
+    <div class="github-user">
+        <input id="github-username" class="field" placeholder="GitHub username..." maxlength="39">
+        <button class="btn" id="github-load">LOAD</button>
+    </div>
+
+    <div class="github-stats">
+        <div class="stat">
+            <label>CONTRIBUTIONS</label>
+            <strong id="gh-total">—</strong>
+            <small>LAST YEAR</small>
+        </div>
+        <div class="stat">
+            <label>CURRENT STREAK</label>
+            <strong id="gh-current">—</strong>
+            <small>DAYS</small>
+        </div>
+        <div class="stat">
+            <label>LONGEST STREAK</label>
+            <strong id="gh-longest">—</strong>
+            <small>DAYS</small>
+        </div>
+    </div>
+
+    <div class="github-graph-wrap">
+        <div class="github-months" id="gh-months"></div>
+        <div class="github-graph" id="gh-graph">
+            <div class="market-empty">Enter your GitHub username.</div>
+        </div>
+    </div>
+
+    <div class="github-legend">
+        <span>LESS</span>
+        <i class="gh-day l0"></i>
+        <i class="gh-day l1"></i>
+        <i class="gh-day l2"></i>
+        <i class="gh-day l3"></i>
+        <i class="gh-day l4"></i>
+        <span>MORE</span>
+    </div>
+
+    <div class="meta github-updated" id="gh-status">
+        GITHUB CONTRIBUTION TRACKER
+    </div>
+</article>
+<article class="panel market-panel"><div class="head">
+  <div class="title">03 / B3 MARKET MOVERS</div>
+
+  <div>
+    <span class="meta" id="market-updated">WAITING</span>
+    <button class="btn" id="refresh-market">REFRESH</button>
+  </div>
+</div><span class="meta">TOP 5 · CHANGE %</span></div><div class="market-columns"><section><div class="market-subtitle positive">▲ TOP GAINERS</div><div id="gainers" class="market-list"><div class="market-empty">Loading market data…</div></div></section><section><div class="market-subtitle negative">▼ TOP LOSERS</div><div id="losers" class="market-list"><div class="market-empty">Loading market data…</div></div></section></div><div class="meta" style="margin-top:10px">COTAÇÕES PODEM SER DE FECHAMENTO, NÃO INTRADAY.</div></article>
+<article class="panel calendar-panel"><div class="head"><div class="title">04 / CALENDAR</div><span class="meta" id="calendar-state">LOCAL</span></div><div class="calendar-top"><button class="btn" id="prev-month">‹</button><div class="month" id="month-label"></div><button class="btn" id="next-month">›</button></div><div class="cal-grid" id="calendar"></div><div class="selected-label" id="selected-label">SELECT A DATE</div><form class="event-entry" id="event-form"><input class="field" id="event-input" placeholder="New event…" maxlength="100" required><button class="btn">ADD</button></form><div class="event-list" id="event-list"></div><div class="calendar-connect"><small id="google-status">Google Calendar not connected</small><button class="btn" id="google-sync">SYNC</button></div></article>
+<article class="panel tasks-panel"><div class="head"><div class="title">05 / TASK QUEUE</div><span class="meta" id="task-count">0 ACTIVE</span></div><form class="task-entry" id="task-form"><input class="field" id="task-input" placeholder="Add task…" maxlength="120" required><button class="btn">ADD</button></form><div class="task-list" id="task-list"></div></article>
+<article class="panel notes-panel"><div class="head"><div class="title">06 / QUICK NOTES</div><span class="meta">AUTO-SAVE</span></div><textarea id="notes" placeholder="Capture an idea, reminder or market note…"></textarea><div class="savehint" id="save-status">LOCAL STORAGE / READY</div></article>
+<article class="panel links-panel"><div class="head"><div class="title">07 / INVESTMENT RESOURCES</div><span class="meta">RESEARCH & DAILY NEWS</span></div><div class="link-label">RESEARCH / DATA</div><div class="links-grid"><a class="link-card" href="https://www.b3.com.br/" target="_blank" rel="noopener"><strong>B3 — Bolsa do Brasil</strong><span>Dados oficiais, empresas e mercado.</span></a><a class="link-card" href="https://www.investidor10.com.br/" target="_blank" rel="noopener"><strong>Investidor10</strong><span>Indicadores e análise fundamentalista.</span></a><a class="link-card" href="https://statusinvest.com.br/acoes" target="_blank" rel="noopener"><strong>Status Invest</strong><span>Ações, dividendos e histórico.</span></a><a class="link-card" href="https://fundamentus.com.br/" target="_blank" rel="noopener"><strong>Fundamentus</strong><span>Indicadores fundamentalistas.</span></a></div><div class="links-divider"></div><div class="link-label">DAILY MARKET NEWS</div><div class="links-grid"><a class="link-card" href="https://www.infomoney.com.br/mercados/" target="_blank" rel="noopener"><strong>InfoMoney</strong><span>Mercados e notícias em tempo real.</span></a><a class="link-card" href="https://borainvestir.b3.com.br/" target="_blank" rel="noopener"><strong>Bora Investir — B3</strong><span>Notícias e educação financeira.</span></a><a class="link-card" href="https://www.valor.com.br/" target="_blank" rel="noopener"><strong>Valor Econômico</strong><span>Economia, empresas e negócios.</span></a><a class="link-card" href="https://www.moneytimes.com.br/" target="_blank" rel="noopener"><strong>Money Times</strong><span>Mercado, bolsa e investimentos.</span></a></div></article>
+</section><footer class="footer"><span>NEXUS_01 // PERSONAL MARKET WORKSPACE</span><span>LOCAL DATA · GOOGLE CALENDAR OPTIONAL</span></footer></main>
+<script src="https://apis.google.com/js/api.js" async defer></script><script src="https://accounts.google.com/gsi/client" async defer></script>
+<script>
+const $=id=>document.getElementById(id);const read=(k,f)=>{try{return JSON.parse(localStorage.getItem(k))??f}catch{return f}};const write=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+// Market data from brapi. Set the ticker to any supported B3 symbol.
+function pct(v){const n=Number(v);return(n>0?'+':'')+n.toFixed(2).replace('.',',')+'%'}
+function renderRows(id,items,dir){const el=$(id);el.innerHTML='';if(!items?.length){el.innerHTML='<div class="market-empty">Market data unavailable.</div>';return}items.forEach(x=>{const r=document.createElement('div');r.className='market-row';const a=document.createElement('b');a.className='ticker';a.textContent=x.stock||'—';const b=document.createElement('span');b.className='company';b.textContent=x.name||'';const c=document.createElement('span');c.className='change '+(dir==='up'?'positive':'negative');c.textContent=pct(x.change);r.append(a,b,c);el.append(r)})}
+async function loadMarket(){ $('market-updated').textContent='UPDATING…';try{const base='https://brapi.dev/api/quote/list?type=stock&subType=stock&limit=5&sortBy=change&';const [a,b]=await Promise.all([fetch(base+'sortOrder=desc'),fetch(base+'sortOrder=asc')]);if(!a.ok||!b.ok)throw Error();const [up,dn]=await Promise.all([a.json(),b.json()]);renderRows('gainers',up.stocks,'up');renderRows('losers',dn.stocks,'down');$('market-updated').textContent='CONSULTED '+new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})+' · BRAPI'}catch{$('market-updated').textContent='MARKET DATA UNAVAILABLE';renderRows('gainers',[],'up');renderRows('losers',[],'down')}}$('refresh-market').onclick=loadMarket;loadMarket();
+
+// ==========================================
+// GITHUB CONTRIBUTION TRACKER
+// ==========================================
+
+const savedGithubUser = 'SeraphineDelacroix';
+const ghSavedUser = localStorage.getItem('nexus_github_user', savedGithubUser) || '';
+
+$('github-username').value = ghSavedUser;
+
+function calculateStreaks(days) {
+    let current = 0;
+    let longest = 0;
+    let streak = 0;
+
+    days.forEach(day => {
+        if (day.count > 0) {
+            streak++;
+            longest = Math.max(longest, streak);
+        } else {
+            streak = 0;
+        }
+    });
+
+    const today = new Date().toISOString().slice(0, 10);
+    let index = days.length - 1;
+
+    // If today has no contribution yet, start from yesterday.
+    if (days[index]?.date === today && days[index]?.count === 0) {
+        index--;
+    }
+
+    while (index >= 0 && days[index].count > 0) {
+        current++;
+        index--;
+    }
+
+    return { current, longest };
+}
+
+async function loadGithub() {
+    const username = $('github-username').value.trim();
+
+    if (!/^[a-zA-Z0-9-]{1,39}$/.test(username)) {
+        $('gh-status').textContent = 'ENTER A VALID GITHUB USERNAME';
+        return;
+    }
+
+    $('gh-status').textContent = 'FETCHING CONTRIBUTIONS...';
+    $('gh-graph').innerHTML = '';
+
+    try {
+        const url =
+            'https://github-contributions-api.jogruber.de/v4/' +
+            encodeURIComponent(username) +
+            '?y=last';
+
+        const response = await fetch(url);
+
+        if (!response.ok) {
+            throw new Error('GitHub profile unavailable');
+        }
+
+        const data = await response.json();
+        const days = data.contributions || [];
+
+        if (!days.length) {
+            throw new Error('No contribution data found');
+        }
+
+        localStorage.setItem('nexus_github_user', username);
+
+        $('github-profile').href =
+            'https://github.com/' + encodeURIComponent(username);
+
+        const total = data.total?.lastYear ??
+            days.reduce((sum, day) => sum + day.count, 0);
+
+        const streaks = calculateStreaks(days);
+
+        $('gh-total').textContent = total.toLocaleString('en-US');
+        $('gh-current').textContent = streaks.current;
+        $('gh-longest').textContent = streaks.longest;
+
+        renderGithubGraph(days);
+
+        $('gh-status').textContent =
+            'PROFILE: ' + username.toUpperCase() +
+            ' · CONTRIBUTIONS LOADED';
+
+    } catch (error) {
+        console.error('GitHub tracker error:', error);
+
+        $('gh-status').textContent =
+            'FAILED · CHECK USERNAME OR API';
+        
+        $('gh-graph').innerHTML =
+            '<div class="market-empty">Could not load contributions.</div>';
+    }
+}
+
+function renderGithubGraph(days) {
+    const graph = $('gh-graph');
+    const months = $('gh-months');
+
+    graph.innerHTML = '';
+    months.innerHTML = '';
+
+    const today = new Date();
+    today.setHours(12, 0, 0, 0);
+
+    // Display 53 weeks, aligned to Sunday.
+    const start = new Date(today);
+    start.setDate(start.getDate() - 364);
+    start.setDate(start.getDate() - start.getDay());
+
+    const dayMap = new Map(
+        days.map(day => [day.date, day])
+    );
+
+    let lastMonth = -1;
+
+    for (let week = 0; week < 53; week++) {
+        const firstDay = new Date(start);
+        firstDay.setDate(start.getDate() + week * 7);
+
+        const month = firstDay.getMonth();
+
+        const monthLabel = document.createElement('span');
+        monthLabel.textContent =
+            month !== lastMonth
+                ? firstDay.toLocaleDateString('en-US', { month: 'short' })
+                : '';
+
+        months.append(monthLabel);
+        lastMonth = month;
+
+        for (let weekday = 0; weekday < 7; weekday++) {
+            const date = new Date(firstDay);
+            date.setDate(firstDay.getDate() + weekday);
+
+            const key = date.toISOString().slice(0, 10);
+            const contribution = dayMap.get(key);
+
+            const cell = document.createElement('div');
+            const level = contribution?.level ?? 0;
+            const count = contribution?.count ?? 0;
+
+            cell.className = 'gh-day l' + level;
+
+            cell.title =
+                count + ' contributions · ' + key;
+
+            graph.append(cell);
+        }
+    }
+}
+
+$('github-load').onclick = loadGithub;
+
+$('github-username').addEventListener('keydown', event => {
+    if (event.key === 'Enter') {
+        loadGithub();
+    }
+});
+
+// Automatically load the previously saved profile.
+if (ghSavedUser) {
+    loadGithub();
+}
+
+async function loadAsset(){const ticker=$('ticker').value.trim().toUpperCase();if(!ticker)return;$('chart-empty').style.display='grid';$('chart-empty').textContent='Loading '+ticker+' history…';$('quote-price').textContent='—';$('quote-change').textContent='';try{const r=await fetch('https://brapi.dev/api/quote/'+encodeURIComponent(ticker)+'?range=1mo&interval=1d');if(!r.ok)throw Error();const d=await r.json();const q=d.results?.[0];if(!q)throw Error();$('quote-name').textContent=q.longName||q.shortName||ticker;$('quote-price').textContent=Number(q.regularMarketPrice).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});const change=Number(q.regularMarketChangePercent||0);$('quote-change').textContent=pct(change);$('quote-change').className='quote-change '+(change>=0?'positive':'negative');const hist=q.historicalDataPrice||[];const vals=hist.map(p=>Number(p.close)).filter(Number.isFinite);if(vals.length<2)throw Error('No history');drawChart(vals);$('chart-empty').style.display='none';$('chart-period').textContent=ticker+' / 1 MONTH / BRL'}catch{$('chart-empty').style.display='grid';$('chart-empty').textContent='Não foi possível carregar o histórico deste ativo. Verifique o ticker ou a disponibilidade da API.';$('quote-name').textContent=ticker}}
+function drawChart(vals){const svg=$('price-chart'),w=900,h=210,pad=12,min=Math.min(...vals),max=Math.max(...vals),span=max-min||1;const pts=vals.map((v,i)=>`${pad+i/(vals.length-1)*(w-pad*2)},${h-pad-(v-min)/span*(h-pad*2)}`).join(' ');svg.innerHTML=`<defs><linearGradient id="area" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#a987d5" stop-opacity=".32"/><stop offset="1" stop-color="#a987d5" stop-opacity="0"/></linearGradient></defs><polygon points="${pad},${h-pad} ${pts} ${w-pad},${h-pad}" fill="url(#area)"/><polyline points="${pts}" fill="none" stroke="#b99add" stroke-width="2" vector-effect="non-scaling-stroke"/>`}
+$('load-ticker').onclick=loadAsset;$('ticker').addEventListener('keydown',e=>{if(e.key==='Enter')loadAsset()});loadAsset();
+// Tasks and notes retain the existing NEXUS_01 browser storage keys.
+let tasks=read('nexus_tasks',[]);function renderTasks(){$('task-list').innerHTML='';tasks.forEach((t,i)=>{const row=document.createElement('div');row.className='task'+(t.done?' done':'');const cb=document.createElement('input');cb.type='checkbox';cb.checked=t.done;cb.onchange=()=>{tasks[i].done=cb.checked;write('nexus_tasks',tasks);renderTasks()};const s=document.createElement('span');s.textContent=t.text;const x=document.createElement('button');x.className='icon-btn';x.textContent='×';x.onclick=()=>{tasks.splice(i,1);write('nexus_tasks',tasks);renderTasks()};row.append(cb,s,x);$('task-list').append(row)});$('task-count').textContent=tasks.filter(t=>!t.done).length+' ACTIVE'}$('task-form').onsubmit=e=>{e.preventDefault();const v=$('task-input').value.trim();if(v){tasks.unshift({text:v,done:false});write('nexus_tasks',tasks);$('task-input').value='';renderTasks()}};renderTasks();$('notes').value=localStorage.getItem('nexus_notes')||'';let noteTimer;$('notes').oninput=()=>{$('save-status').textContent='SAVING…';clearTimeout(noteTimer);noteTimer=setTimeout(()=>{localStorage.setItem('nexus_notes',$('notes').value);$('save-status').textContent='SAVED LOCALLY'},250)};
+// Local calendar remains available even without Google authentication.
+let view=new Date();view.setDate(1);let selected=new Date();let events=read('nexus_events',{});const dateKey=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+function renderCalendar(){const y=view.getFullYear(),m=view.getMonth();$('month-label').textContent=view.toLocaleDateString('en-US',{month:'short',year:'numeric'}).toUpperCase();const cal=$('calendar');cal.innerHTML='';['S','M','T','W','T','F','S'].forEach(x=>{const z=document.createElement('div');z.textContent=x;cal.append(z)});const first=new Date(y,m,1).getDay(),days=new Date(y,m+1,0).getDate();for(let i=0;i<first;i++)cal.append(document.createElement('div'));for(let n=1;n<=days;n++){const d=new Date(y,m,n),z=document.createElement('div');z.className='day';z.textContent=n;if(dateKey(d)===dateKey(new Date()))z.classList.add('today');if(dateKey(d)===dateKey(selected))z.classList.add('selected');if((events[dateKey(d)]||[]).length)z.classList.add('has-event');z.onclick=()=>{selected=d;renderCalendar();renderEvents()};cal.append(z)}$('selected-label').textContent='EVENTS / '+selected.toLocaleDateString('en-US',{weekday:'short',day:'numeric',month:'short'}).toUpperCase()}
+function renderEvents(){const box=$('event-list');box.innerHTML='';const arr=events[dateKey(selected)]||[];if(!arr.length){const e=document.createElement('div');e.className='meta';e.textContent='NO EVENTS';box.append(e)}arr.forEach((v,i)=>{const r=document.createElement('div');r.className='event';const s=document.createElement('span');s.textContent=v;const x=document.createElement('button');x.className='icon-btn';x.textContent='×';x.onclick=()=>{events[dateKey(selected)].splice(i,1);write('nexus_events',events);renderCalendar();renderEvents()};r.append(s,x);box.append(r)})}
+$('prev-month').onclick=()=>{view.setMonth(view.getMonth()-1);renderCalendar()};$('next-month').onclick=()=>{view.setMonth(view.getMonth()+1);renderCalendar()};$('event-form').onsubmit=async e=>{e.preventDefault();const v=$('event-input').value.trim();if(!v)return;const k=dateKey(selected);events[k]??=[];events[k].push(v);write('nexus_events',events);$('event-input').value='';renderCalendar();renderEvents();if(googleToken)await createGoogleEvent(v,selected)};renderCalendar();renderEvents();
+
+// ==========================================
+// NEXUS_01 — GOOGLE CALENDAR INTEGRATION
+// ==========================================
+
+const GOOGLE_CLIENT_ID = '150412733379-7eg0nt5i05214cqtskcrmsqobqtpcpa9.apps.googleusercontent.com';
+
+const GOOGLE_SCOPE = 'https://www.googleapis.com/auth/calendar.events';
+
+const GOOGLE_DISCOVERY =
+'https://www.googleapis.com/discovery/v1/apis/calendar/v3/rest';
+
+let googleToken = null;
+let tokenClient = null;
+let gapiReady = false;
+let googleInitPromise = null;
+
+const previouslyConnected =
+    localStorage.getItem('nexus_google_connected') === 'true';
+
+// Initialize Google Calendar API
+async function initGoogleAPI() {
+    if (gapiReady) return;
+
+    await new Promise((resolve, reject) => {
+        gapi.load('client', {
+            callback: resolve,
+            onerror: reject
+        });
+    });
+
+    await gapi.client.init({
+        discoveryDocs: [GOOGLE_DISCOVERY]
+    });
+
+    gapiReady = true;
+}
+
+// Initialize Google authentication
+async function initGoogle() {
+    if (googleInitPromise) return googleInitPromise;
+
+    googleInitPromise = (async () => {
+        try {
+            await initGoogleAPI();
+
+            if (!window.google?.accounts?.oauth2) {
+                throw new Error('Google Identity Services unavailable');
+            }
+
+            tokenClient = google.accounts.oauth2.initTokenClient({
+                client_id: GOOGLE_CLIENT_ID,
+                scope: GOOGLE_SCOPE,
+
+                callback: async (response) => {
+                    if (response.error) {
+                        googleToken = null;
+                        $('google-status').textContent =
+                            'GOOGLE AUTHORIZATION REQUIRED';
+                        return;
+                    }
+
+                    googleToken = response.access_token;
+
+                    gapi.client.setToken({
+                        access_token: googleToken
+                    });
+
+                    localStorage.setItem(
+                        'nexus_google_connected',
+                        'true'
+                    );
+
+                    $('google-status').textContent =
+                        'GOOGLE CALENDAR CONNECTED';
+
+                    $('calendar-state').textContent = 'GOOGLE SYNC';
+
+                    await syncGoogleEvents();
+                }
+            });
+
+            $('google-connect').textContent = 'GOOGLE READY';
+
+        } catch (error) {
+            console.error('Google initialization error:', error);
+
+            $('google-status').textContent =
+                'GOOGLE INITIALIZATION FAILED';
+
+            googleInitPromise = null;
+        }
+    })();
+
+    return googleInitPromise;
+}
+
+// Connect Google account
+$('google-connect').onclick = async () => {
+    await initGoogle();
+
+    if (!tokenClient) {
+        $('google-status').textContent =
+            'CHECK GOOGLE CONFIGURATION';
+        return;
+    }
+
+    tokenClient.requestAccessToken({
+        prompt: 'consent'
+    });
+};
+
+// Try to restore authorization without showing a consent screen
+async function restoreGoogleSession() {
+    if (!previouslyConnected) return;
+
+    await initGoogle();
+
+    if (!tokenClient) return;
+
+    tokenClient.requestAccessToken({
+        prompt: ''
+    });
+}
+
+// Manual synchronization
+$('google-sync').onclick = async () => {
+    if (!googleToken) {
+        $('google-status').textContent =
+            'CONNECT GOOGLE FIRST';
+        return;
+    }
+
+    await syncGoogleEvents();
+};
+
+// Download events from Google Calendar
+async function syncGoogleEvents() {
+    if (!gapiReady || !googleToken) {
+        $('google-status').textContent =
+            'CONNECT GOOGLE FIRST';
+        return;
+    }
+
+    try {
+        $('google-status').textContent = 'SYNCING...';
+
+        const start = new Date(
+            view.getFullYear(),
+            view.getMonth(),
+            1
+        ).toISOString();
+
+        const end = new Date(
+            view.getFullYear(),
+            view.getMonth() + 1,
+            1
+        ).toISOString();
+
+        const response =
+            await gapi.client.calendar.events.list({
+                calendarId: 'primary',
+                timeMin: start,
+                timeMax: end,
+                showDeleted: false,
+                singleEvents: true,
+                orderBy: 'startTime'
+            });
+
+        const items = response.result.items || [];
+
+        // Replace imported Google events for this month.
+        // Local events are preserved separately.
+        items.forEach(event => {
+            const raw =
+                event.start?.date ||
+                event.start?.dateTime;
+
+            if (!raw) return;
+
+            const date = event.start?.date
+                ? new Date(raw + 'T00:00:00')
+                : new Date(raw);
+
+            if (isNaN(date)) return;
+
+            const key = dateKey(date);
+
+            events[key] ??= [];
+
+            const label =
+                (event.start.dateTime
+                    ? new Date(event.start.dateTime)
+                        .toLocaleTimeString('pt-BR', {
+                            hour: '2-digit',
+                            minute: '2-digit'
+                        }) + ' · '
+                    : '') +
+                (event.summary || '(Sem título)');
+
+            if (!events[key].includes(label)) {
+                events[key].push(label);
+            }
+        });
+
+        write('nexus_events', events);
+
+        renderCalendar();
+        renderEvents();
+
+        $('google-status').textContent =
+            'SYNCED · ' + items.length + ' EVENTS';
+
+    } catch (error) {
+        console.error('Calendar synchronization error:', error);
+
+        $('google-status').textContent =
+            'SYNC FAILED · ' +
+            (error.result?.error?.message || 'CHECK CONSOLE');
+    }
+}
+
+// Create event in Google Calendar
+async function createGoogleEvent(summary, day) {
+    if (!gapiReady || !googleToken) return;
+
+    const start = new Date(
+        day.getFullYear(),
+        day.getMonth(),
+        day.getDate(),
+        9, 0
+    );
+
+    const end = new Date(start.getTime() + 60 * 60 * 1000);
+
+    try {
+        await gapi.client.calendar.events.insert({
+            calendarId: 'primary',
+
+            resource: {
+                summary: summary,
+
+                start: {
+                    dateTime: start.toISOString()
+                },
+
+                end: {
+                    dateTime: end.toISOString()
+                }
+            }
+        });
+
+        $('google-status').textContent =
+            'EVENT ADDED TO GOOGLE · 9:00';
+
+    } catch (error) {
+        console.error('Google event creation error:', error);
+
+        $('google-status').textContent =
+            'LOCAL EVENT SAVED · GOOGLE FAILED';
+    }
+}
+
+// Start Google integration when page loads
+window.addEventListener('load', () => {
+    initGoogle().then(() => {
+        restoreGoogleSession();
+    });
+});
+
+</script></body></html>
