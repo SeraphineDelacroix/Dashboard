@@ -102,6 +102,110 @@ textarea{width:100%;min-height:116px;resize:vertical;background:#0e0c13;border:1
         gap: 2px;
     }
 }
+/* FINANCIAL OVERVIEW */
+
+.finance-panel {
+    grid-column: 1 / 3;
+    grid-row: 1;
+    min-height: 310px;
+}
+
+.finance-main {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 12px 2px 18px;
+    border-bottom: 1px solid var(--line);
+}
+
+.finance-main label,
+.finance-card label {
+    color: var(--muted);
+    font: 9px Consolas, monospace;
+    letter-spacing: .1em;
+}
+
+.finance-total {
+    font: 34px Consolas, monospace;
+    color: var(--purple2);
+    margin-top: 8px;
+}
+
+.finance-month {
+    color: var(--muted);
+    font: 10px Consolas, monospace;
+    margin-top: 5px;
+}
+
+.finance-details {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-top: 17px;
+}
+
+.finance-card {
+    min-width: 0;
+    padding-right: 8px;
+    border-right: 1px solid var(--line);
+}
+
+.finance-card:last-child {
+    border-right: 0;
+}
+
+.finance-card strong {
+    display: block;
+    font: 18px Consolas, monospace;
+    margin-top: 7px;
+    overflow-wrap: anywhere;
+}
+
+.finance-card small {
+    display: block;
+    color: var(--muted);
+    font-size: 9px;
+    margin-top: 5px;
+}
+
+.finance-income {
+    color: var(--green);
+}
+
+.finance-expenses {
+    color: var(--red);
+}
+
+.finance-debt {
+    color: var(--purple2);
+}
+
+.finance-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.finance-status {
+    color: var(--muted);
+    font: 9px Consolas, monospace;
+}
+
+@media(max-width:650px) {
+    .finance-total {
+        font-size: 27px;
+    }
+
+    .finance-details {
+        gap: 7px;
+    }
+
+    .finance-card strong {
+        font-size: 14px;
+    }
+}
 
 @media(max-width:1050px){.layout{grid-template-columns:1fr 1fr}.chart-panel{grid-column:1/3}.portfolio-panel{grid-column:1/3;grid-row:2}.market-panel{grid-column:1;grid-row:3}.calendar-panel{grid-column:2;grid-row:3}.tasks-panel{grid-column:1;grid-row:4}.notes-panel{grid-column:2;grid-row:4}.links-panel{grid-column:1/3;grid-row:5}}
 @media(max-width:650px){body{padding:0;background:var(--bg)}.shell{border:0;border-radius:0;padding:12px;min-height:100vh}.nav{display:none}.layout{display:flex;flex-direction:column}.chart-panel{min-height:270px}.links-grid{grid-template-columns:1fr 1fr}.market-columns{grid-template-columns:1fr}.topbar{margin-bottom:10px}.chart-tools{justify-content:flex-end}.quote-price{font-size:21px}}
@@ -110,8 +214,50 @@ textarea{width:100%;min-height:116px;resize:vertical;background:#0e0c13;border:1
 <body><main class="shell">
 <header class="topbar"><div class="brand">✳ <em>NEXUS</em>_01</div><nav class="nav"><span>MARKET OVERVIEW</span><span>PORTFOLIO</span><span>WORKSPACE</span><span>RESOURCES</span></nav><div class="right-head"><span class="status">SYSTEM ONLINE</span><button class="btn" id="google-connect">CONNECT GOOGLE</button></div></header>
 <section class="layout">
-<article class="panel chart-panel"><div class="head"><div class="title">01 / ASSET PERFORMANCE</div><div class="chart-tools"><input id="ticker" class="ticker-input" value="PETR4" aria-label="Ticker"><button class="btn" id="load-ticker">LOAD ASSET</button><div class="range"><button class="active">1M</button><button>3M</button><button>1Y</button><button>5Y</button></div></div></div><div class="quote-line"><strong class="quote-price" id="quote-price">—</strong><span class="quote-change" id="quote-change">ENTER A TICKER</span><span class="meta" id="quote-name"></span></div><div class="chart-wrap"><svg id="price-chart" viewBox="0 0 900 210" preserveAspectRatio="none" aria-label="Asset price chart"></svg><div class="chart-empty" id="chart-empty">Carregando histórico do ativo…</div></div><div class="chart-foot"><span id="chart-source">SOURCE: BRAPI · HISTORICAL DATA</span><span id="chart-period">SELECTED ASSET / BRL</span></div></article>
-<article class="panel portfolio-panel github-panel">
+<article class="panel finance-panel">
+    <div class="head">
+        <div class="title">01 / FINANCIAL OVERVIEW</div>
+        <span class="meta">NOTION FINANCE TRACKER</span>
+    </div>
+
+    <div class="finance-main">
+        <label>TOTAL DO MÊS</label>
+        <strong class="finance-total" id="finance-total">R$ —</strong>
+        <span class="finance-month" id="finance-month">
+            AGUARDANDO SINCRONIZAÇÃO
+        </span>
+    </div>
+
+    <div class="finance-details">
+        <div class="finance-card">
+            <label>ENTRADAS</label>
+            <strong class="finance-income" id="finance-income">R$ —</strong>
+            <small id="finance-income-count">0 REGISTROS</small>
+        </div>
+
+        <div class="finance-card">
+            <label>DESPESAS</label>
+            <strong class="finance-expenses" id="finance-expenses">R$ —</strong>
+            <small id="finance-expenses-count">0 REGISTROS</small>
+        </div>
+
+        <div class="finance-card">
+            <label>DÍVIDAS</label>
+            <strong class="finance-debt" id="finance-debts">—</strong>
+            <small>FONTE NÃO CONFIGURADA</small>
+        </div>
+    </div>
+
+    <div class="finance-footer">
+        <span class="finance-status" id="finance-status">
+            NOTION API / WAITING
+        </span>
+
+        <button class="btn primary" id="finance-sync">
+            SYNC NOTION
+        </button>
+    </div>
+</article><article class="panel portfolio-panel github-panel">
     <div class="head">
         <div class="title">02 / GITHUB ACTIVITY</div>
         <a id="github-profile" class="meta" href="https://github.com/" target="_blank">OPEN PROFILE ↗</a>
@@ -187,7 +333,8 @@ async function loadMarket(){ $('market-updated').textContent='UPDATING…';try{c
 // ==========================================
 
 const savedGithubUser = 'SeraphineDelacroix';
-const ghSavedUser = localStorage.getItem('nexus_github_user', savedGithubUser) || '';
+const ghSavedUser =
+    localStorage.getItem('nexus_github_user') || savedGithubUser;
 
 $('github-username').value = ghSavedUser;
 
@@ -352,9 +499,6 @@ if (ghSavedUser) {
     loadGithub();
 }
 
-async function loadAsset(){const ticker=$('ticker').value.trim().toUpperCase();if(!ticker)return;$('chart-empty').style.display='grid';$('chart-empty').textContent='Loading '+ticker+' history…';$('quote-price').textContent='—';$('quote-change').textContent='';try{const r=await fetch('https://brapi.dev/api/quote/'+encodeURIComponent(ticker)+'?range=1mo&interval=1d');if(!r.ok)throw Error();const d=await r.json();const q=d.results?.[0];if(!q)throw Error();$('quote-name').textContent=q.longName||q.shortName||ticker;$('quote-price').textContent=Number(q.regularMarketPrice).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});const change=Number(q.regularMarketChangePercent||0);$('quote-change').textContent=pct(change);$('quote-change').className='quote-change '+(change>=0?'positive':'negative');const hist=q.historicalDataPrice||[];const vals=hist.map(p=>Number(p.close)).filter(Number.isFinite);if(vals.length<2)throw Error('No history');drawChart(vals);$('chart-empty').style.display='none';$('chart-period').textContent=ticker+' / 1 MONTH / BRL'}catch{$('chart-empty').style.display='grid';$('chart-empty').textContent='Não foi possível carregar o histórico deste ativo. Verifique o ticker ou a disponibilidade da API.';$('quote-name').textContent=ticker}}
-function drawChart(vals){const svg=$('price-chart'),w=900,h=210,pad=12,min=Math.min(...vals),max=Math.max(...vals),span=max-min||1;const pts=vals.map((v,i)=>`${pad+i/(vals.length-1)*(w-pad*2)},${h-pad-(v-min)/span*(h-pad*2)}`).join(' ');svg.innerHTML=`<defs><linearGradient id="area" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#a987d5" stop-opacity=".32"/><stop offset="1" stop-color="#a987d5" stop-opacity="0"/></linearGradient></defs><polygon points="${pad},${h-pad} ${pts} ${w-pad},${h-pad}" fill="url(#area)"/><polyline points="${pts}" fill="none" stroke="#b99add" stroke-width="2" vector-effect="non-scaling-stroke"/>`}
-$('load-ticker').onclick=loadAsset;$('ticker').addEventListener('keydown',e=>{if(e.key==='Enter')loadAsset()});loadAsset();
 // Tasks and notes retain the existing NEXUS_01 browser storage keys.
 let tasks=read('nexus_tasks',[]);function renderTasks(){$('task-list').innerHTML='';tasks.forEach((t,i)=>{const row=document.createElement('div');row.className='task'+(t.done?' done':'');const cb=document.createElement('input');cb.type='checkbox';cb.checked=t.done;cb.onchange=()=>{tasks[i].done=cb.checked;write('nexus_tasks',tasks);renderTasks()};const s=document.createElement('span');s.textContent=t.text;const x=document.createElement('button');x.className='icon-btn';x.textContent='×';x.onclick=()=>{tasks.splice(i,1);write('nexus_tasks',tasks);renderTasks()};row.append(cb,s,x);$('task-list').append(row)});$('task-count').textContent=tasks.filter(t=>!t.done).length+' ACTIVE'}$('task-form').onsubmit=e=>{e.preventDefault();const v=$('task-input').value.trim();if(v){tasks.unshift({text:v,done:false});write('nexus_tasks',tasks);$('task-input').value='';renderTasks()}};renderTasks();$('notes').value=localStorage.getItem('nexus_notes')||'';let noteTimer;$('notes').oninput=()=>{$('save-status').textContent='SAVING…';clearTimeout(noteTimer);noteTimer=setTimeout(()=>{localStorage.setItem('nexus_notes',$('notes').value);$('save-status').textContent='SAVED LOCALLY'},250)};
 // Local calendar remains available even without Google authentication.
@@ -631,5 +775,147 @@ window.addEventListener('load', () => {
         restoreGoogleSession();
     });
 });
+// ==========================================
+// NEXUS_01 — NOTION FINANCIAL OVERVIEW
+// ==========================================
+
+const FINANCE_API =
+    'https://nexus-finance-api.cleberjunior3d.workers.dev';
+
+const financeCurrency = new Intl.NumberFormat('pt-BR', {
+    style: 'currency',
+    currency: 'BRL'
+});
+
+function formatFinance(value) {
+    return financeCurrency.format(Number(value) || 0);
+}
+
+// Authenticate with Cloudflare Worker
+async function financeLogin() {
+    const password = prompt('Enter your dashboard password:');
+
+    if (!password) {
+        throw new Error('LOGIN CANCELLED');
+    }
+
+    const response = await fetch(FINANCE_API + '/login', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({ password })
+    });
+
+    const data = await response.json();
+
+    if (!response.ok || !data.access_token) {
+        throw new Error(data.error || 'AUTHENTICATION FAILED');
+    }
+
+    sessionStorage.setItem(
+        'nexus_session',
+        data.access_token
+    );
+
+    return data.access_token;
+}
+
+// Fetch financial overview
+async function fetchFinanceOverview(token) {
+    return fetch(FINANCE_API + '/api/financial-overview', {
+        headers: {
+            Authorization: 'Bearer ' + token
+        }
+    });
+}
+
+function renderFinance(data) {
+    $('finance-total').textContent =
+        formatFinance(data.totals.net);
+
+    $('finance-income').textContent =
+        formatFinance(data.totals.income);
+
+    $('finance-expenses').textContent =
+        formatFinance(data.totals.expenses);
+
+    $('finance-income-count').textContent =
+        data.counts.income + ' RECORDS';
+
+    $('finance-expenses-count').textContent =
+        data.counts.expenses + ' RECORDS';
+
+    $('finance-month').textContent =
+        'PERIOD: ' + data.month;
+
+    $('finance-status').textContent =
+        'SYNCED · ' +
+        new Date().toLocaleTimeString('pt-BR', {
+            hour: '2-digit',
+            minute: '2-digit'
+        });
+
+    const total = $('finance-total');
+
+    total.style.color =
+        data.totals.net >= 0
+            ? 'var(--green)'
+            : 'var(--red)';
+}
+
+async function loadFinanceOverview() {
+    const button = $('finance-sync');
+    const status = $('finance-status');
+
+    button.disabled = true;
+    button.textContent = 'SYNCING...';
+
+    status.textContent = 'CONNECTING TO NOTION...';
+
+    try {
+        let token = sessionStorage.getItem('nexus_session');
+
+        if (!token) {
+            token = await financeLogin();
+        }
+
+        let response = await fetchFinanceOverview(token);
+
+        // Renew expired session and retry once
+        if (response.status === 401) {
+            sessionStorage.removeItem('nexus_session');
+
+            token = await financeLogin();
+
+            response = await fetchFinanceOverview(token);
+        }
+
+        const data = await response.json();
+
+        if (!response.ok || !data.ok) {
+            throw new Error(data.error || 'FINANCE API ERROR');
+        }
+
+        renderFinance(data);
+
+    } catch (error) {
+        console.error('Finance integration error:', error);
+
+        status.textContent =
+            'ERROR · ' + error.message;
+
+    } finally {
+        button.disabled = false;
+        button.textContent = 'SYNC NOTION';
+    }
+}
+
+$('finance-sync').onclick = loadFinanceOverview;
+
+// Load automatically when an existing session is available
+if (sessionStorage.getItem('nexus_session')) {
+    loadFinanceOverview();
+}
 
 </script></body></html>
