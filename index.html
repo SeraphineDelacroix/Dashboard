@@ -207,7 +207,16 @@ textarea{width:100%;min-height:116px;resize:vertical;background:#0e0c13;border:1
     }
 }
 
-@media(max-width:1050px){.layout{grid-template-columns:1fr 1fr}.chart-panel{grid-column:1/3}.portfolio-panel{grid-column:1/3;grid-row:2}.market-panel{grid-column:1;grid-row:3}.calendar-panel{grid-column:2;grid-row:3}.tasks-panel{grid-column:1;grid-row:4}.notes-panel{grid-column:2;grid-row:4}.links-panel{grid-column:1/3;grid-row:5}}
+@media(max-width:1050px) {
+    .layout { grid-template-columns: 1fr 1fr; }
+    .finance-panel { grid-column: 1 / 3; grid-row: 1; }
+    .portfolio-panel { grid-column: 1 / 3; grid-row: 2; }
+    .market-panel { grid-column: 1; grid-row: 3; }
+    .calendar-panel { grid-column: 2; grid-row: 3; }
+    .tasks-panel { grid-column: 1; grid-row: 4; }
+    .notes-panel { grid-column: 2; grid-row: 4; }
+    .links-panel { grid-column: 1 / 3; grid-row: 5; }
+}
 @media(max-width:650px){body{padding:0;background:var(--bg)}.shell{border:0;border-radius:0;padding:12px;min-height:100vh}.nav{display:none}.layout{display:flex;flex-direction:column}.chart-panel{min-height:270px}.links-grid{grid-template-columns:1fr 1fr}.market-columns{grid-template-columns:1fr}.topbar{margin-bottom:10px}.chart-tools{justify-content:flex-end}.quote-price{font-size:21px}}
 </style>
 </head>
@@ -314,7 +323,8 @@ textarea{width:100%;min-height:116px;resize:vertical;background:#0e0c13;border:1
     <span class="meta" id="market-updated">WAITING</span>
     <button class="btn" id="refresh-market">REFRESH</button>
   </div>
-</div><span class="meta">TOP 5 · CHANGE %</span></div><div class="market-columns"><section><div class="market-subtitle positive">▲ TOP GAINERS</div><div id="gainers" class="market-list"><div class="market-empty">Loading market data…</div></div></section><section><div class="market-subtitle negative">▼ TOP LOSERS</div><div id="losers" class="market-list"><div class="market-empty">Loading market data…</div></div></section></div><div class="meta" style="margin-top:10px">COTAÇÕES PODEM SER DE FECHAMENTO, NÃO INTRADAY.</div></article>
+<div class="meta">TOP 5 · CHANGE %</div>
+<div class="market-columns"><section><div class="market-subtitle positive">▲ TOP GAINERS</div><div id="gainers" class="market-list"><div class="market-empty">Loading market data…</div></div></section><section><div class="market-subtitle negative">▼ TOP LOSERS</div><div id="losers" class="market-list"><div class="market-empty">Loading market data…</div></div></section></div><div class="meta" style="margin-top:10px">COTAÇÕES PODEM SER DE FECHAMENTO, NÃO INTRADAY.</div></article>
 <article class="panel calendar-panel"><div class="head"><div class="title">04 / CALENDAR</div><span class="meta" id="calendar-state">LOCAL</span></div><div class="calendar-top"><button class="btn" id="prev-month">‹</button><div class="month" id="month-label"></div><button class="btn" id="next-month">›</button></div><div class="cal-grid" id="calendar"></div><div class="selected-label" id="selected-label">SELECT A DATE</div><form class="event-entry" id="event-form"><input class="field" id="event-input" placeholder="New event…" maxlength="100" required><button class="btn">ADD</button></form><div class="event-list" id="event-list"></div><div class="calendar-connect"><small id="google-status">Google Calendar not connected</small><button class="btn" id="google-sync">SYNC</button></div></article>
 <article class="panel tasks-panel"><div class="head"><div class="title">05 / TASK QUEUE</div><span class="meta" id="task-count">0 ACTIVE</span></div><form class="task-entry" id="task-form"><input class="field" id="task-input" placeholder="Add task…" maxlength="120" required><button class="btn">ADD</button></form><div class="task-list" id="task-list"></div></article>
 <article class="panel notes-panel"><div class="head"><div class="title">06 / QUICK NOTES</div><span class="meta">AUTO-SAVE</span></div><textarea id="notes" placeholder="Capture an idea, reminder or market note…"></textarea><div class="savehint" id="save-status">LOCAL STORAGE / READY</div></article>
@@ -502,7 +512,14 @@ if (ghSavedUser) {
 // Tasks and notes retain the existing NEXUS_01 browser storage keys.
 let tasks=read('nexus_tasks',[]);function renderTasks(){$('task-list').innerHTML='';tasks.forEach((t,i)=>{const row=document.createElement('div');row.className='task'+(t.done?' done':'');const cb=document.createElement('input');cb.type='checkbox';cb.checked=t.done;cb.onchange=()=>{tasks[i].done=cb.checked;write('nexus_tasks',tasks);renderTasks()};const s=document.createElement('span');s.textContent=t.text;const x=document.createElement('button');x.className='icon-btn';x.textContent='×';x.onclick=()=>{tasks.splice(i,1);write('nexus_tasks',tasks);renderTasks()};row.append(cb,s,x);$('task-list').append(row)});$('task-count').textContent=tasks.filter(t=>!t.done).length+' ACTIVE'}$('task-form').onsubmit=e=>{e.preventDefault();const v=$('task-input').value.trim();if(v){tasks.unshift({text:v,done:false});write('nexus_tasks',tasks);$('task-input').value='';renderTasks()}};renderTasks();$('notes').value=localStorage.getItem('nexus_notes')||'';let noteTimer;$('notes').oninput=()=>{$('save-status').textContent='SAVING…';clearTimeout(noteTimer);noteTimer=setTimeout(()=>{localStorage.setItem('nexus_notes',$('notes').value);$('save-status').textContent='SAVED LOCALLY'},250)};
 // Local calendar remains available even without Google authentication.
-let view=new Date();view.setDate(1);let selected=new Date();let events=read('nexus_events',{});const dateKey=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+let view = new Date();
+view.setDate(1);
+
+let selected = new Date();
+let events = read('nexus_events', {});
+
+const dateKey = d =>
+    `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
 function renderCalendar(){const y=view.getFullYear(),m=view.getMonth();$('month-label').textContent=view.toLocaleDateString('en-US',{month:'short',year:'numeric'}).toUpperCase();const cal=$('calendar');cal.innerHTML='';['S','M','T','W','T','F','S'].forEach(x=>{const z=document.createElement('div');z.textContent=x;cal.append(z)});const first=new Date(y,m,1).getDay(),days=new Date(y,m+1,0).getDate();for(let i=0;i<first;i++)cal.append(document.createElement('div'));for(let n=1;n<=days;n++){const d=new Date(y,m,n),z=document.createElement('div');z.className='day';z.textContent=n;if(dateKey(d)===dateKey(new Date()))z.classList.add('today');if(dateKey(d)===dateKey(selected))z.classList.add('selected');if((events[dateKey(d)]||[]).length)z.classList.add('has-event');z.onclick=()=>{selected=d;renderCalendar();renderEvents()};cal.append(z)}$('selected-label').textContent='EVENTS / '+selected.toLocaleDateString('en-US',{weekday:'short',day:'numeric',month:'short'}).toUpperCase()}
 function renderEvents(){const box=$('event-list');box.innerHTML='';const arr=events[dateKey(selected)]||[];if(!arr.length){const e=document.createElement('div');e.className='meta';e.textContent='NO EVENTS';box.append(e)}arr.forEach((v,i)=>{const r=document.createElement('div');r.className='event';const s=document.createElement('span');s.textContent=v;const x=document.createElement('button');x.className='icon-btn';x.textContent='×';x.onclick=()=>{events[dateKey(selected)].splice(i,1);write('nexus_events',events);renderCalendar();renderEvents()};r.append(s,x);box.append(r)})}
 $('prev-month').onclick=()=>{view.setMonth(view.getMonth()-1);renderCalendar()};$('next-month').onclick=()=>{view.setMonth(view.getMonth()+1);renderCalendar()};$('event-form').onsubmit=async e=>{e.preventDefault();const v=$('event-input').value.trim();if(!v)return;const k=dateKey(selected);events[k]??=[];events[k].push(v);write('nexus_events',events);$('event-input').value='';renderCalendar();renderEvents();if(googleToken)await createGoogleEvent(v,selected)};renderCalendar();renderEvents();
