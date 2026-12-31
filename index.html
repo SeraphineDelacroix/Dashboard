@@ -620,7 +620,10 @@ async function initGoogle() {
 }
 
 // Connect Google account
-$('google-connect').onclick = async () => {
+const googleConnectButton = $('google-connect');
+
+if (googleConnectButton) {
+    googleConnectButton.onclick = async () => {
     await initGoogle();
 
     if (!tokenClient) {
@@ -632,7 +635,8 @@ $('google-connect').onclick = async () => {
     tokenClient.requestAccessToken({
         prompt: 'consent'
     });
-};
+    };
+}
 
 // Try to restore authorization without showing a consent screen
 async function restoreGoogleSession() {
@@ -927,8 +931,11 @@ async function loadFinanceOverview() {
     }
 }
 
-$('finance-sync').onclick = loadFinanceOverview;
+const financeSyncButton = $('finance-sync');
 
+if (financeSyncButton) {
+    financeSyncButton.onclick = loadFinanceOverview;
+}
 // Load automatically when an existing session is available
 if (sessionStorage.getItem('nexus_session')) {
     loadFinanceOverview();
