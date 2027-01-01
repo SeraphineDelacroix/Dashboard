@@ -1129,7 +1129,7 @@ if (sessionStorage.getItem('nexus_session')) {
 }
 
 // Refresh financial data every five minutes.
-// Background refresh never opens the login prompt.
+// Background refresh never opens the login prompt
 setInterval(() => {
     if (!document.hidden) {
         loadFinanceOverview({ silent: true });
