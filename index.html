@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>NEXUS</title>
+<title>NEXUS_01 — Market Workspace</title>
 <style>
 :root{--bg:#0c0a10;--panel:#121019;--panel2:#171421;--line:#292333;--line2:#383047;--text:#eeeaf5;--muted:#91899f;--purple:#a987d5;--purple2:#c5a8ee;--green:#8ec9aa;--red:#d88d9b;--shadow:0 16px 44px #0008}
 *{box-sizing:border-box}body{margin:0;background:#d1d7d8;color:var(--text);font:13px/1.45 Inter,Segoe UI,Arial,sans-serif;padding:28px 18px;letter-spacing:.01em}button,input,textarea{font:inherit}button{cursor:pointer}.shell{max-width:1440px;margin:0 auto;background:var(--bg);border:1px solid #40394a;border-radius:12px;padding:17px;box-shadow:0 22px 70px #10101435;min-height:calc(100vh - 56px)}
@@ -11,97 +11,28 @@
 .chart-tools{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.ticker-input{width:90px;background:#0e0c13;border:1px solid var(--line2);border-radius:4px;color:var(--text);padding:6px 8px;text-transform:uppercase;font:11px Consolas,monospace}.range{display:flex;gap:3px}.range button{border:1px solid transparent;background:transparent;color:var(--muted);font:9px Consolas,monospace;padding:5px 7px;border-radius:4px}.range button.active{border-color:var(--line2);color:var(--purple2);background:#211a2a}.quote-line{display:flex;align-items:baseline;gap:10px;margin:4px 0 8px}.quote-price{font:25px Consolas,monospace}.quote-change{font:11px Consolas,monospace}.chart-wrap{height:210px;position:relative;border-top:1px solid #211d29;background:repeating-linear-gradient(to bottom,transparent 0,transparent 51px,#24202a 52px),repeating-linear-gradient(to right,transparent 0,transparent 95px,#1c1922 96px)}#price-chart{width:100%;height:100%;display:block}.chart-empty{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);font-size:11px;text-align:center;padding:20px}.chart-foot{display:flex;justify-content:space-between;margin-top:7px;color:var(--muted);font:9px Consolas,monospace}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}.stat{border-right:1px solid var(--line);padding-right:6px}.stat:last-child{border:0}.stat label{display:block;color:var(--muted);font-size:9px}.stat strong{font:18px Consolas,monospace;display:block;margin-top:3px}.stat small{font-size:9px;color:var(--green)}.allocation{display:grid;grid-template-columns:repeat(18,1fr);gap:3px;margin:12px 0}.allocation i{height:9px;background:#393342;border-radius:1px}.allocation i:nth-child(3n),.allocation i:nth-child(5n){background:#80649f}.asset-legend{display:flex;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:9px}.asset-legend b{color:var(--text);font-weight:500}
 .market-columns{display:grid;grid-template-columns:1fr 1fr;gap:10px}.market-subtitle{font:9px Consolas,monospace;letter-spacing:.08em;margin:4px 0 8px}.positive{color:var(--green)}.negative{color:var(--red)}.market-list{display:grid;gap:5px}.market-row{display:grid;grid-template-columns:56px 1fr auto;gap:6px;align-items:center;padding:7px 8px;background:#0f0d14;border:1px solid #24202b;border-radius:4px;font-size:10px}.market-row .ticker{font:10px Consolas,monospace;color:var(--text);font-weight:700}.market-row .company{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted)}.market-row .change{font:10px Consolas,monospace}.market-empty{padding:12px;border:1px dashed var(--line);color:var(--muted);font-size:10px;border-radius:4px}
-.calendar-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:9px}.month{font:11px Consolas,monospace}.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center}.cal-grid div{padding:6px 1px;font-size:10px;color:var(--muted)}.cal-grid .day{position:relative;isolation:isolate;display:grid;place-items:center;min-height:27px;color:var(--text);border-radius:4px;cursor:pointer;border:1px solid transparent}.cal-grid .day:hover{border-color:var(--purple)}.cal-grid .today{background:#3a2b4b;border-color:var(--purple);color:#fff}.cal-grid .selected{outline:1px solid var(--purple2)}.cal-grid .day.has-event:before{content:"";position:absolute;z-index:0;width:25px;height:25px;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:50%;background:rgba(225,65,82,.30);pointer-events:none}.cal-grid .day-number{position:relative;z-index:1;color:inherit}.selected-label{font:9px Consolas,monospace;color:var(--muted);margin:9px 0 6px}.event-entry,.task-entry{display:flex;gap:5px;margin-top:8px}.field{min-width:0;width:100%;background:#0e0c13;border:1px solid var(--line2);border-radius:4px;color:var(--text);padding:8px;font-size:10px;outline:none}.field:focus,textarea:focus{border-color:var(--purple)}.event-entry input,.task-entry input{flex:1}.event-list,.task-list{display:grid;gap:5px;margin-top:8px;max-height:115px;overflow:auto}.event,.task{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 7px;background:#0e0c13;border:1px solid #25212c;border-radius:4px;color:var(--muted);font-size:10px}.task{justify-content:flex-start}.task input{accent-color:var(--purple)}.task span{flex:1}.task.done span{text-decoration:line-through;opacity:.5}.icon-btn{border:0;background:none;color:var(--muted);padding:0 3px}.icon-btn:hover{color:var(--red)}.calendar-connect{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:9px;padding-top:8px;border-top:1px solid var(--line)}.calendar-connect small{font-size:9px;color:var(--muted)}.calendar-actions{display:flex;gap:6px;align-items:center}.calendar-actions .btn{white-space:nowrap}
+.calendar-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:9px}.month{font:11px Consolas,monospace}.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center}.cal-grid div{padding:6px 1px;font-size:10px;color:var(--muted)}.cal-grid .day{position:relative;isolation:isolate;display:grid;place-items:center;min-height:27px;color:var(--text);border-radius:4px;cursor:pointer;border:1px solid transparent}.cal-grid .day:hover{border-color:var(--purple)}.cal-grid .today{background:#3a2b4b;border-color:var(--purple);color:#fff}.cal-grid .selected{outline:1px solid var(--purple2)}.cal-grid .day.has-event:before{content:"";position:absolute;z-index:0;width:25px;height:25px;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:50%;background:rgba(169,135,213,.38);pointer-events:none}.cal-grid .day-number{position:relative;z-index:1;color:inherit}.selected-label{font:9px Consolas,monospace;color:var(--muted);margin:9px 0 6px}.event-entry,.task-entry{display:flex;gap:5px;margin-top:8px}.field{min-width:0;width:100%;background:#0e0c13;border:1px solid var(--line2);border-radius:4px;color:var(--text);padding:8px;font-size:10px;outline:none}.field:focus,textarea:focus{border-color:var(--purple)}.event-entry input,.task-entry input{flex:1}.event-list,.task-list{display:grid;gap:5px;margin-top:8px;max-height:115px;overflow:auto}.event,.task{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 7px;background:#0e0c13;border:1px solid #25212c;border-radius:4px;color:var(--muted);font-size:10px}.task{justify-content:flex-start}.task input{accent-color:var(--purple)}.task span{flex:1}.task.done span{text-decoration:line-through;opacity:.5}.icon-btn{border:0;background:none;color:var(--muted);padding:0 3px}.icon-btn:hover{color:var(--red)}.calendar-connect{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:9px;padding-top:8px;border-top:1px solid var(--line)}.calendar-connect small{font-size:9px;color:var(--muted)}.calendar-actions{display:flex;gap:6px;align-items:center}.calendar-actions .btn{white-space:nowrap}
 textarea{width:100%;min-height:116px;resize:vertical;background:#0e0c13;border:1px solid var(--line2);border-radius:4px;color:var(--text);padding:10px;outline:none;font-size:11px}.savehint{font:9px Consolas,monospace;color:var(--muted);margin-top:6px}.links-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.link-card{padding:9px;background:#0e0c13;border:1px solid #292431;border-radius:4px;text-decoration:none;color:var(--text)}.link-card:hover{border-color:var(--purple)}.link-card strong{display:block;font-size:10px;margin-bottom:3px}.link-card span{display:block;color:var(--muted);font-size:9px;line-height:1.35}.link-label{font:9px Consolas,monospace;color:var(--purple2);margin:3px 0 7px}.links-divider{height:1px;background:var(--line);margin:11px 0}.footer{display:flex;justify-content:space-between;gap:12px;margin-top:12px;color:#6f687b;font:9px Consolas,monospace;letter-spacing:.08em}
 
-/* GITHUB CONTRIBUTION TRACKER */
-
-.github-user {
-    display: flex;
-    gap: 6px;
-    margin-bottom: 13px;
-}
-
-.github-user input {
-    flex: 1;
-    min-width: 0;
-}
-
-.github-stats {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 5px;
-    margin: 12px 0 16px;
-}
-
-.github-stats .stat {
-    min-width: 0;
-}
-
-.github-stats .stat strong {
-    font-size: 17px;
-}
-
-.github-graph-wrap {
-    overflow: hidden;
-}
-
-.github-months {
-    display: grid;
-    grid-template-columns: repeat(12, 1fr);
-    color: var(--muted);
-    font: 8px Consolas, monospace;
-    margin-bottom: 5px;
-}
-
-.github-graph {
-  display: grid;
-  grid-template-rows: repeat(7, 1fr);
-  grid-auto-flow: column;
-  grid-auto-columns: 6px;
-  gap: 3px;
-  width: max-content;
-  min-width: 390px;
-}
-
-.gh-day {
-    display: block;
-    aspect-ratio: 1;
-    min-width: 0;
-    border-radius: 2px;
-    background: #292431;
-}
-
-.gh-day.l0 { background: #292431; }
-.gh-day.l1 { background: #514064; }
-.gh-day.l2 { background: #765593; }
-.gh-day.l3 { background: #9b72bf; }
-.gh-day.l4 { background: #d0a9f2; }
-
-.github-legend {
-    display: flex;
-    justify-content: flex-end;
-    align-items: center;
-    gap: 4px;
-    margin-top: 9px;
-    color: var(--muted);
-    font: 8px Consolas, monospace;
-}
-
-.github-legend .gh-day {
-    width: 9px;
-    height: 9px;
-}
-
-.github-updated {
-    margin-top: 12px;
-}
-
-@media(max-width:650px) {
-    .github-graph {
-        gap: 2px;
-    }
-}
+/* GITHUB CONTRIBUTION TRACKER — compact GitHub-style year grid */
+.github-user{display:flex;gap:6px;margin-bottom:10px}
+.github-user input{flex:1;min-width:0}
+.github-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:9px 0 12px}
+.github-stats .stat{min-width:0;padding-right:4px}
+.github-stats .stat strong{font-size:16px}
+.github-graph-wrap{width:100%;overflow:hidden}
+.github-months{display:grid;grid-template-columns:repeat(53,minmax(0,1fr));gap:2px;margin:0 0 4px 19px;color:var(--muted);font:8px Consolas,monospace;white-space:nowrap}
+.github-months span{overflow:visible;min-width:0}
+.github-grid-row{display:grid;grid-template-columns:15px minmax(0,1fr);gap:4px;align-items:start}
+.github-weekdays{display:grid;grid-template-rows:repeat(7,1fr);gap:2px;height:100px;color:var(--muted);font:7px Consolas,monospace;text-align:right}
+.github-weekdays span{height:12px;line-height:12px}
+.github-graph{display:grid;grid-template-rows:repeat(7,1fr);grid-template-columns:repeat(53,minmax(0,1fr));grid-auto-flow:column;gap:2px;width:100%;min-width:0;height:100px}
+.gh-day{display:block;width:100%;aspect-ratio:1;min-width:0;max-width:12px;justify-self:center;border-radius:2px;background:#292431}
+.gh-day.l0{background:#292431}.gh-day.l1{background:#514064}.gh-day.l2{background:#765593}.gh-day.l3{background:#9b72bf}.gh-day.l4{background:#d0a9f2}
+.github-legend{display:flex;justify-content:flex-end;align-items:center;gap:4px;margin-top:7px;color:var(--muted);font:8px Consolas,monospace}
+.github-legend .gh-day{width:9px;height:9px;max-width:9px}
+.github-updated{margin-top:8px}
+@media(max-width:650px){.github-graph{gap:1px}.github-months{gap:1px}.github-weekdays{height:88px}.github-graph{height:88px}}
 /* FINANCIAL OVERVIEW */
 
 .finance-panel {
@@ -399,8 +330,11 @@ textarea{width:100%;min-height:116px;resize:vertical;background:#0e0c13;border:1
 
     <div class="github-graph-wrap">
         <div class="github-months" id="gh-months"></div>
-        <div class="github-graph" id="gh-graph">
-            <div class="market-empty">Enter your GitHub username.</div>
+        <div class="github-grid-row">
+            <div class="github-weekdays"><span></span><span>MON</span><span></span><span>WED</span><span></span><span>FRI</span><span></span></div>
+            <div class="github-graph" id="gh-graph">
+                <div class="market-empty">Enter your GitHub username.</div>
+            </div>
         </div>
     </div>
 
@@ -544,55 +478,38 @@ async function loadGithub() {
 function renderGithubGraph(days) {
     const graph = $('gh-graph');
     const months = $('gh-months');
-
     graph.innerHTML = '';
     months.innerHTML = '';
 
     const today = new Date();
     today.setHours(12, 0, 0, 0);
-
-    // Display 53 weeks, aligned to Sunday.
-    const start = new Date(today);
-    start.setDate(start.getDate() - 364);
+    const end = new Date(today);
+    end.setDate(end.getDate() - end.getDay() + 6); // end of current week
+    const start = new Date(end);
+    start.setDate(start.getDate() - (52 * 7 + 6));
     start.setDate(start.getDate() - start.getDay());
 
-    const dayMap = new Map(
-        days.map(day => [day.date, day])
-    );
-
-    let lastMonth = -1;
-
+    const dayMap = new Map(days.map(day => [day.date, day]));
+    let previousMonth = -1;
     for (let week = 0; week < 53; week++) {
         const firstDay = new Date(start);
         firstDay.setDate(start.getDate() + week * 7);
-
         const month = firstDay.getMonth();
-
-        const monthLabel = document.createElement('span');
-        monthLabel.textContent =
-            month !== lastMonth
-                ? firstDay.toLocaleDateString('en-US', { month: 'short' })
-                : '';
-
-        months.append(monthLabel);
-        lastMonth = month;
+        const label = document.createElement('span');
+        label.textContent = month !== previousMonth ? firstDay.toLocaleDateString('en-US', {month:'short'}) : '';
+        months.append(label);
+        previousMonth = month;
 
         for (let weekday = 0; weekday < 7; weekday++) {
             const date = new Date(firstDay);
             date.setDate(firstDay.getDate() + weekday);
-
             const key = date.toISOString().slice(0, 10);
             const contribution = dayMap.get(key);
-
             const cell = document.createElement('div');
-            const level = contribution?.level ?? 0;
+            const level = Math.max(0, Math.min(4, Number(contribution?.level ?? 0)));
             const count = contribution?.count ?? 0;
-
             cell.className = 'gh-day l' + level;
-
-            cell.title =
-                count + ' contributions · ' + key;
-
+            cell.title = count + ' contributions · ' + key;
             graph.append(cell);
         }
     }
