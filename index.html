@@ -934,7 +934,10 @@ async function loadFinanceOverview() {
 const financeSyncButton = $('finance-sync');
 
 if (financeSyncButton) {
-    financeSyncButton.onclick = loadFinanceOverview;
+    financeSyncButton.addEventListener('click', () => {
+        console.log('[NEXUS] Finance sync clicked');
+        loadFinanceOverview();
+    });
 }
 // Load automatically when an existing session is available
 if (sessionStorage.getItem('nexus_session')) {
